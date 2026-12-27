@@ -1,0 +1,564 @@
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --ink: #18191c;
+  --ink-secondary: #61666d;
+  --ink-muted: #9499a0;
+  --border: #e3e5e7;
+  --border-strong: #c9ccd0;
+
+  /* 樱花粉 + 晴空青（B站经典明快感） */
+  --pink: #fb7299;
+  --pink-hover: #fc8bab;
+  --pink-soft: #fff0f4;
+
+  --blue: #00aeec;
+  --blue-hover: #2ec2f5;
+  --blue-soft: #edf9ff;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  background-color: var(--bg);
+  /* 极淡的方格底纹，增添二次元手账/小站质感，不抢眼 */
+  background-image: linear-gradient(to right, rgba(24, 25, 28, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 25, 28, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 顶部导航 */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.2px;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--pink);
+  box-shadow: 0 0 0 3px var(--pink-soft);
+}
+
+.brand-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--blue);
+  background: var(--blue-soft);
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 174, 236, 0.25);
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link {
+  text-decoration: none;
+  font-size: 14px;
+  color: var(--ink-secondary);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--pink);
+  background: var(--pink-soft);
+}
+
+/* 主容器 */
+.container {
+  width: 100%;
+  max-width: 960px;
+  margin: 28px auto 40px;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex: 1;
+}
+
+/* 主视觉卡片 */
+.hero-card {
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-lg);
+  box-shadow: 5px 5px 0 rgba(251, 114, 153, 0.28);
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+
+.badge-pink {
+  color: var(--pink);
+  background: var(--pink-soft);
+  border-color: rgba(251, 114, 153, 0.3);
+}
+
+.badge-blue {
+  color: var(--blue);
+  background: var(--blue-soft);
+  border-color: rgba(0, 174, 236, 0.3);
+}
+
+.badge-gray {
+  color: var(--ink-secondary);
+  background: #f1f2f3;
+  border-color: var(--border);
+}
+
+.hero-title {
+  font-size: clamp(26px, 3.6vw, 34px);
+  line-height: 1.25;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 14px;
+  letter-spacing: -0.3px;
+}
+
+.hero-desc {
+  font-size: 15.5px;
+  color: var(--ink-secondary);
+  line-height: 1.75;
+  margin-bottom: 22px;
+  padding-left: 12px;
+  border-left: 3px solid var(--blue);
+}
+
+.meta-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  background: #f9fafb;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 22px;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.meta-label {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.meta-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+.action-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 11px 22px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  border: 1.5px solid var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+  user-select: none;
+}
+
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--ink) !important;
+}
+
+.btn-primary {
+  background: var(--pink);
+  color: #fff;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.btn-primary:hover {
+  background: var(--pink-hover);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.btn-secondary {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--border-strong);
+}
+
+.btn-secondary:hover {
+  background: #f6f7f8;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--border-strong);
+}
+
+.download-tip {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+/* 右侧 PDF 手账示意 */
+.hero-right {
+  display: flex;
+  justify-content: center;
+}
+
+.pdf-mockup {
+  width: 100%;
+  max-width: 260px;
+  position: relative;
+}
+
+.pdf-tab {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--blue);
+  padding: 4px 12px;
+  border-radius: 6px 6px 0 0;
+  border: 1.5px solid var(--ink);
+  border-bottom: none;
+  margin-left: 14px;
+}
+
+.pdf-sheet {
+  background: #fffdfd;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-md);
+  box-shadow: 4px 4px 0 rgba(0, 174, 236, 0.35);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sheet-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.sheet-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.sheet-pill.pink {
+  background: var(--pink-soft);
+  color: var(--pink);
+}
+
+.sheet-pill.blue {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.sheet-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.line {
+  height: 8px;
+  border-radius: 4px;
+  background: #eef0f2;
+}
+
+.w-85 { width: 85%; }
+.w-65 { width: 65%; }
+.w-90 { width: 90%; }
+
+.sheet-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.mini-card {
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 14px 8px;
+  text-align: center;
+  background: #fafbfc;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mini-num {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--pink);
+  line-height: 1.1;
+}
+
+.mini-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.sheet-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+/* QQ 客服卡片 */
+.support-card {
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-lg);
+  box-shadow: 4px 4px 0 rgba(0, 174, 236, 0.22);
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.support-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.support-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+.support-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.support-desc {
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+.support-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.qq-box {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #f9fafb;
+}
+
+.qq-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue);
+  background: var(--blue-soft);
+  padding: 9px 10px;
+  border-right: 1px solid var(--border);
+}
+
+.qq-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  padding: 0 14px;
+  letter-spacing: 0.4px;
+}
+
+.btn-qq {
+  background: var(--blue);
+  color: #fff;
+  padding: 9px 16px;
+  font-size: 13.5px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.btn-qq:hover {
+  background: var(--blue-hover);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.btn-outline-blue {
+  background: #fff;
+  color: var(--blue);
+  border-color: var(--blue);
+  padding: 9px 16px;
+  font-size: 13.5px;
+}
+
+.btn-outline-blue:hover {
+  background: var(--blue-soft);
+}
+
+/* 页脚 */
+.site-footer {
+  text-align: center;
+  padding: 18px 20px 26px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+/* Toast 提示 */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--ink);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 100;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 响应式 */
+@media (max-width: 760px) {
+  .hero-card {
+    grid-template-columns: 1fr;
+    padding: 24px 20px;
+    gap: 24px;
+  }
+
+  .hero-right {
+    display: none;
+  }
+
+  .meta-strip {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .action-group .btn {
+    width: 100%;
+  }
+
+  .support-card {
+    padding: 20px;
+  }
+
+  .support-actions {
+    width: 100%;
+  }
+
+  .qq-box {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .btn-qq,
+  .btn-outline-blue {
+    flex: 1;
+  }
+}
